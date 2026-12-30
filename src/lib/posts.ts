@@ -83,11 +83,14 @@ export type PostMeta = {
   slug: string;
   kind: Kind;
   title: string;
-  date: string; // YYYY-MM-DD
+  date: string; // YYYY-MM-DD, empty while comingSoon
   series: string; // e.g. "Night Sky · M3", "Homelab", "Incident", "Essay"
-  group: "Night Sky Digest" | "glasswing" | "Homelab" | "Incidents" | "Essays";
+  group: "Night Sky Digest" | "glasswing" | "Homelab" | "Security" | "Incidents" | "Essays";
   summary: string;
   readingMinutes: number;
+  image?: string; // cover, a path under public/
+  comingSoon: boolean; // has a page, but nothing written yet
+  order: number; // position among the coming-soon posts
 };
 
 const ROOT = path.join(process.cwd(), "src", "content");
@@ -101,25 +104,29 @@ function files(kind: Kind): string[] {
 function meta(kind: Kind, file: string): PostMeta {
   const raw = fs.readFileSync(path.join(ROOT, DIRS[kind], file), "utf8");
   const { data, content } = matter(raw);
-  for (const key of ["title", "date", "summary"]) {
+  const comingSoon = data.comingSoon === true;
+  for (const key of comingSoon ? ["title", "summary"] : ["title", "date", "summary"]) {
     if (!data[key]) throw new Error(`${DIRS[kind]}/${file}: front matter is missing "${key}"`);
   }
   return {
     slug: file.replace(/\.md$/, ""),
     kind,
     title: data.title,
-    date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date),
+    date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date ?? ""),
     series: data.series ?? (kind === "essay" ? "Essay" : "Build log"),
     group: data.group ?? (kind === "essay" ? "Essays" : "Night Sky Digest"),
     summary: data.summary,
     readingMinutes: Math.max(1, Math.round(content.split(/\s+/).length / 220)),
+    image: data.image,
+    comingSoon,
+    order: data.order ?? 0,
   };
 }
 
 export function allPosts(): PostMeta[] {
   return (["post", "essay"] as Kind[])
     .flatMap((kind) => files(kind).map((f) => meta(kind, f)))
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => b.date.localeCompare(a.date) || a.order - b.order);
 }
 
 export async function renderPost(slug: string): Promise<{ meta: PostMeta; html: string } | null> {

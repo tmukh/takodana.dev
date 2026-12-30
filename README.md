@@ -25,10 +25,17 @@ Add `src/content/posts/<slug>.md` (or `essays/`) with front matter:
 title: "…"
 date: 2026-10-12
 series: "Night Sky · M3"     # shown above the title
-group: "Night Sky Digest"    # filter: Night Sky Digest | Homelab | Incidents | Essays
+group: "Night Sky Digest"    # filter: Night Sky Digest | glasswing | Homelab | Security | Incidents | Essays
 summary: "One or two sentences."
 ---
 ```
+
+To announce a post before it is written, leave the body empty and use `comingSoon: true` with an
+`order` instead of a date. It gets a card on the writing page and a page that says "Coming soon".
+When it is written, remove both lines and add the `date`.
+
+`image` is an optional cover (1200x630, under `public/`). The security covers are drawn by
+`node scripts/covers.mjs`.
 
 Markdown extras in a post:
 

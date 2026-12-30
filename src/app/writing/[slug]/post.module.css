@@ -123,3 +123,19 @@
   color: var(--muted);
   font-size: 15px;
 }
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.soon {
+  margin: 0;
+  padding: 18px 22px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+}

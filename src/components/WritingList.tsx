@@ -4,15 +4,16 @@ import Link from "next/link";
 import { useState } from "react";
 import type { PlannedPost } from "@/data/site";
 import type { PostMeta } from "@/lib/posts";
+import { BASE_PATH } from "@/lib/basePath";
 import s from "./page.module.css";
 import f from "./WritingList.module.css";
 
-const GROUPS = ["All", "Night Sky Digest", "glasswing", "Homelab", "Incidents", "Essays"] as const;
+const GROUPS = ["All", "Security", "Night Sky Digest", "glasswing", "Homelab", "Incidents", "Essays"] as const;
 
-export default function WritingList({ published, drafts }: { published: PostMeta[]; drafts: PlannedPost[] }) {
+export default function WritingList({ published, upcoming, drafts }: { published: PostMeta[]; upcoming: PostMeta[]; drafts: PlannedPost[] }) {
   const [group, setGroup] = useState<(typeof GROUPS)[number]>("All");
   // Only offer filters that match something (no essays yet, for instance).
-  const groups = GROUPS.filter((g) => g === "All" || [...published, ...drafts].some((i) => i.group === g));
+  const groups = GROUPS.filter((g) => g === "All" || [...published, ...upcoming, ...drafts].some((i) => i.group === g));
   const show = <T extends { group: string }>(items: T[]) => (group === "All" ? items : items.filter((i) => i.group === group));
   return (
     <>
@@ -23,6 +24,29 @@ export default function WritingList({ published, drafts }: { published: PostMeta
           </button>
         ))}
       </div>
+      {show(upcoming).length > 0 && (
+        <section aria-labelledby="up-next" className={f.upcoming}>
+          <h2 id="up-next" className={s.h2}>
+            Up next: security, from the beginning
+          </h2>
+          <ul className={f.cards}>
+            {show(upcoming).map((p) => (
+              <li key={p.slug} className={f.card}>
+                {/* Decorative: the title next to it says what the post is about. */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are already sized */}
+                {p.image && <img src={BASE_PATH + p.image} alt="" width={1200} height={630} loading="lazy" />}
+                <div className={f.cardText}>
+                  <span className={s.badge}>coming soon</span>
+                  <Link href={`/writing/${p.slug}/`} className={f.cardTitle}>
+                    {p.title}
+                  </Link>
+                  <span className={f.cardSummary}>{p.summary}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <ol className={s.rows}>
         {show(published).map((p) => (
           <li key={p.slug}>
