@@ -1,9 +1,11 @@
 # takodana.dev
 
 My site: a 3D orrery of my projects on the home page, case studies and build logs. The previous site is kept in `legacy/`.
-Public at https://takodana.dev, served from my homelab ([homelab-dev](https://github.com/tmukh/homelab-dev)).
+Public at https://takodana.dev, published to GitHub Pages by `.github/workflows/pages.yml` on every
+push to main. The live demos it links to run in my homelab
+([homelab-dev](https://github.com/tmukh/homelab-dev)).
 
-- Next.js 16 static export (`output: "export"`), served by unprivileged nginx
+- Next.js 16 static export (`output: "export"`): plain files, also packaged as an unprivileged nginx image
 - Home page: three.js orrery (`src/components/Orrery.tsx`); everything it shows comes from `src/data/site.ts`
 - Posts and essays: Markdown in `src/content/{posts,essays}`, rendered at build time (shiki highlighting)
 - CI: lint, typecheck, build; image built, scanned (Trivy), SBOM (Syft), signed (cosign), pushed to ghcr.io
@@ -27,3 +29,9 @@ group: "Night Sky Digest"    # filter: Night Sky Digest | Homelab | Incidents | 
 summary: "One or two sentences."
 ---
 ```
+
+Markdown extras in a post:
+
+- LaTeX: `$inline$` and `$$` blocks, rendered at build time (KaTeX). Write a literal dollar sign as `\$`.
+- Diagrams: a ```` ```mermaid ```` fence (flowcharts, timelines, sequence diagrams).
+- Interactive figures: a ```` ```figure ```` fence naming a component from `src/components/viz/registry.ts`.

@@ -4,6 +4,7 @@
 // figure itself, a caption, and the data behind it as a table ("Show the numbers"), so nothing is
 // colour-only or hover-only.
 
+import { BASE_PATH } from "@/lib/basePath";
 import { useEffect, useState, type ReactNode } from "react";
 import s from "./viz.module.css";
 
@@ -123,4 +124,4 @@ export function useJson<T>(url: string): T | null {
   return data;
 }
 
-export const DATA = "/writing/glasswing/data";
+export const DATA = `${BASE_PATH}/writing/glasswing/data`;

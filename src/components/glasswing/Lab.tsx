@@ -6,6 +6,7 @@
 // steps as fast as it can; this component plays them back at the chosen speed, so the tower's
 // animation stays watchable whatever the device.
 
+import { BASE_PATH } from "@/lib/basePath";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import lock from "../../../glasswing.lock.json";
 import { glasswingCircuit } from "@/data/site";
@@ -13,7 +14,7 @@ import { Tower } from "./Tower";
 import { attentionWeight, type ModelConfig, type StepMsg, type WorkerMsg } from "./types";
 import s from "./Lab.module.css";
 
-const BASE = `/glasswing/${lock.release}`;
+const BASE = `${BASE_PATH}/glasswing/${lock.release}`;
 const PROMPTS = [
   "Once upon a time",
   "Lily and Ben went to the park. Ben saw a big dog and",

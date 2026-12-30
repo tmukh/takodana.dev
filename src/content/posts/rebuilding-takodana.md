@@ -25,3 +25,5 @@ What's left to serve is a folder of files, so the container is an unprivileged n
 A CDN would keep the site up when my laptop is off. I chose the cluster anyway, deliberately: the site is deployed the same way as everything else here, through a pull request to the GitOps repository, with a signed, digest-pinned image, behind the same Cloudflare Tunnel as Night Sky Digest. If the laptop is asleep, the site is too, and the footer says so.
 
 > The trade-off is availability for honesty: this site is part of the homelab it describes.
+
+**Update, December 2026:** the site now lives on GitHub Pages, so it stays up when the laptop is asleep. The live demos still run on the cluster.

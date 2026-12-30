@@ -2,13 +2,14 @@
 
 // Byte-pair encoding, replayed: the real tokenizer with only its first N merges, on any text.
 
+import { BASE_PATH } from "@/lib/basePath";
 import { useEffect, useMemo, useRef, useState } from "react";
 import lock from "../../../../glasswing.lock.json";
 import { Bpe, loadBpe } from "../bpe";
 import { Figure, Slider } from "../ui";
 import s from "../viz.module.css";
 
-const BASE = `/glasswing/${lock.release}`;
+const BASE = `${BASE_PATH}/glasswing/${lock.release}`;
 const SCALE = 1000; // slider resolution
 // The slider is logarithmic: the first merges change the most, the last ones polish rare words.
 const toMerges = (v: number, max: number) => Math.round(Math.expm1((v / SCALE) * Math.log1p(max)));

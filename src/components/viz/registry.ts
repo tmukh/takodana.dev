@@ -2,6 +2,7 @@
 import { lazy } from "react";
 
 export const figures: Record<string, ReturnType<typeof lazy>> = {
+  mermaid: lazy(() => import("./Mermaid")),
   bytes: lazy(() => import("./glasswing/Bytes")),
   "bpe-stepper": lazy(() => import("./glasswing/BpeStepper")),
   "bpe-curve": lazy(() => import("./glasswing/BpeCurve")),

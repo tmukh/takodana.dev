@@ -4,12 +4,15 @@ import fs from "node:fs";
 import path from "node:path";
 import rehypeShiki from "@shikijs/rehype";
 import matter from "gray-matter";
+import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { BASE_PATH } from "./basePath";
 
 export type Kind = "post" | "essay";
 
@@ -30,6 +33,7 @@ type HastNode = {
  *     ```
  *
  * becomes <figure data-viz="bpe-stepper" data-props="...">, with a short text fallback inside.
+ * A ```mermaid fence is a shorthand for the "mermaid" figure, with the fence's text as the diagram.
  * PostFigures (a client component) mounts the interactive version into it in the browser.
  */
 function rehypeFigures() {
@@ -38,11 +42,13 @@ function rehypeFigures() {
     node.children = (node.children ?? []).map((child) => {
       const code = child.tagName === "pre" ? child.children?.[0] : undefined;
       const classes = (code?.properties?.className as string[] | undefined) ?? [];
-      if (!code || !classes.includes("language-figure")) {
+      if (!code || !(classes.includes("language-figure") || classes.includes("language-mermaid"))) {
         walk(child);
         return child;
       }
-      const [name, ...rest] = text(code).trim().split("\n");
+      const [name, ...rest] = classes.includes("language-mermaid")
+        ? ["mermaid", JSON.stringify({ chart: text(code).trim() })]
+        : text(code).trim().split("\n");
       return {
         type: "element",
         tagName: "figure",
@@ -57,6 +63,18 @@ function rehypeFigures() {
         ],
       };
     });
+  };
+  return (tree: HastNode) => walk(tree);
+}
+
+/** Links and images written as /path in Markdown, prefixed when the site is served under a path. */
+function rehypeBasePath() {
+  const walk = (node: HastNode) => {
+    for (const key of ["href", "src"]) {
+      const url = node.properties?.[key];
+      if (typeof url === "string" && /^\/(?!\/)/.test(url)) node.properties![key] = BASE_PATH + url;
+    }
+    (node.children ?? []).forEach(walk);
   };
   return (tree: HastNode) => walk(tree);
 }
@@ -113,8 +131,11 @@ export async function renderPost(slug: string): Promise<{ meta: PostMeta; html: 
       await unified()
         .use(remarkParse)
         .use(remarkGfm)
+        .use(remarkMath)
         .use(remarkRehype)
         .use(rehypeFigures)
+        .use(rehypeBasePath)
+        .use(rehypeKatex)
         .use(rehypeSlug)
         .use(rehypeShiki, { theme: "github-dark-dimmed" })
         .use(rehypeStringify)

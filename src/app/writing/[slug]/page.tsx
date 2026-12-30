@@ -1,3 +1,4 @@
+import "katex/dist/katex.min.css"; // LaTeX is rendered at build time; only its styles and fonts ship
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
