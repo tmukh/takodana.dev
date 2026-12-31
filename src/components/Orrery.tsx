@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE_PATH } from "@/lib/basePath";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { worlds, type World } from "@/data/site";
@@ -364,7 +365,7 @@ export default function Orrery() {
           <p className={styles.panelText}>{current.text}</p>
           <div className={styles.panelLinks}>
             {current.links.map((l) => (
-              <a key={l.href} href={l.href}>
+              <a key={l.href} href={l.href.startsWith("/") ? BASE_PATH + l.href : l.href}>
                 {l.label}
               </a>
             ))}

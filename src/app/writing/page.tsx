@@ -8,8 +8,10 @@ import { allPosts } from "@/lib/posts";
 export const metadata: Metadata = { title: "Writing" };
 
 export default function Writing() {
-  const published = allPosts();
-  const titles = new Set(published.map((p) => p.title));
+  const posts = allPosts();
+  const published = posts.filter((p) => !p.comingSoon);
+  const upcoming = posts.filter((p) => p.comingSoon);
+  const titles = new Set(posts.map((p) => p.title));
   const drafts = plannedPosts.filter((p) => !titles.has(p.title));
   return (
     <>
@@ -18,10 +20,10 @@ export default function Writing() {
         <section className={s.hero}>
           <h1 className={s.title}>Writing</h1>
           <p className={s.lede}>
-            Build logs on how the projects were built, milestone by milestone, including the parts that broke.
+            Security, explained as I learn it, and build logs on how the projects were built, including the parts that broke.
           </p>
         </section>
-        <WritingList published={published} drafts={drafts} />
+        <WritingList published={published} upcoming={upcoming} drafts={drafts} />
       </main>
       <SiteFooter />
     </>

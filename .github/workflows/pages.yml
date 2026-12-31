@@ -1,0 +1,60 @@
+name: pages
+
+# Publishes the static export (out/) to GitHub Pages on every push to main.
+# image.yml still builds the homelab container; both serve the same files.
+#
+# Needs Settings > Pages > Source: "GitHub Actions". The custom domain is set there too; with an
+# Actions source a CNAME file would be ignored. configure-pages reports the path the site is served
+# under: "/takodana.dev" on tmukh.github.io, empty once the domain is set. Re-run after setting it.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; never cancel one halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read       # look up the address the site is served at
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.12"
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build   # fetches and checksum-verifies the glasswing files first
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: out
+
+  # Separate job, so the code that installs npm packages never holds the publishing permissions.
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write      # publish to GitHub Pages
+      id-token: write   # proves to Pages which workflow is publishing
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

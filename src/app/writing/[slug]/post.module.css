@@ -97,6 +97,17 @@
   height: auto;
 }
 
+.body :global(.katex-display) {
+  padding: 0.4em 0; /* room for tall limits, which overflow-y would clip */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.body :global(.mermaid-diagram svg) {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
 /* Interactive figures break out of the 720 px text column on wide screens. */
 .body :global(figure.viz) {
   width: min(960px, calc(100vw - 32px));
@@ -111,4 +122,20 @@
   border-radius: var(--radius);
   color: var(--muted);
   font-size: 15px;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.soon {
+  margin: 0;
+  padding: 18px 22px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-2);
 }

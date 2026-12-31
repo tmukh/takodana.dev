@@ -181,7 +181,7 @@ export const experience: Role[] = [
   },
 ];
 
-export type PlannedPost = { series: string; group: "Night Sky Digest" | "glasswing" | "Homelab" | "Incidents" | "Essays"; title: string; blurb: string };
+export type PlannedPost = { series: string; group: "Night Sky Digest" | "glasswing" | "Homelab" | "Security" | "Incidents" | "Essays"; title: string; blurb: string };
 
 // Shown until each one is written as a Markdown file in src/content/posts.
 export const plannedPosts: PlannedPost[] = [

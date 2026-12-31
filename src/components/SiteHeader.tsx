@@ -40,7 +40,7 @@ export function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.footerInner}>
-        <p>Tarik Abu Mukh · Berlin · served from my homelab, which may be asleep</p>
+        <p>Tarik Abu Mukh · Berlin · hosted on GitHub Pages · live demos run in my homelab, which may be asleep</p>
         <div className={styles.footerLinks}>
           <a href={contact.github}>GitHub</a>
           <a href={contact.linkedin}>LinkedIn</a>
