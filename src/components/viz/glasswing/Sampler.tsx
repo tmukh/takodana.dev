@@ -1,5 +1,3 @@
-"use client";
-
 // Choosing the next word from the model's real distribution: temperature reshapes it, top-p cuts
 // the long tail, and a seeded draw picks one.
 

@@ -1,5 +1,5 @@
 // Draws the cover images of the security posts: node scripts/covers.mjs
-// Plain SVG, turned into 1200x630 PNGs (the size link previews use). sharp is installed with Next.js.
+// Plain SVG, turned into 1200x630 PNGs (the size link previews use).
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";

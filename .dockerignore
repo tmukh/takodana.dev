@@ -1,6 +1,6 @@
 .git
 .github
-.next
+.astro
 out
 node_modules
 *.md

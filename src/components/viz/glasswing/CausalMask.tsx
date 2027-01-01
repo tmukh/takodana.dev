@@ -1,5 +1,3 @@
-"use client";
-
 // The causal mask: while training, each word may look only at itself and earlier words.
 
 import { useState } from "react";

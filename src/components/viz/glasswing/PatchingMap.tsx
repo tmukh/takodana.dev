@@ -1,5 +1,3 @@
-"use client";
-
 // Activation patching: which (layer, position) carries the information that decides the name.
 
 import { useState } from "react";

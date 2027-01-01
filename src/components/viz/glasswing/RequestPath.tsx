@@ -1,5 +1,3 @@
-"use client";
-
 // The path of one request to glasswing.takodana.dev, and the path of one release to the cluster.
 
 import { useState } from "react";

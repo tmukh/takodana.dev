@@ -1,7 +1,5 @@
-"use client";
-
 // Mounts interactive figures into the placeholders the Markdown pipeline leaves in a post
-// (<figure data-viz="name" data-props="{...}">, see rehypeFigures in lib/posts.ts). Each figure is
+// (<figure data-viz="name" data-props="{...}">, see rehypeFigures in lib/rehypeFigures.mjs). Each figure is
 // its own lazily loaded chunk, so a post only downloads the figures it uses.
 
 import { Suspense, useEffect, useState, type ComponentType } from "react";

@@ -1,0 +1,19 @@
+---
+// Announced posts, with their covers.
+import type { Post } from "@/lib/posts";
+interface Props {
+  posts: Post[];
+}
+---
+
+<ul class="cards">
+  {
+    Astro.props.posts.map((p) => (
+      <li>
+        {p.data.image && <img src={p.data.image} alt="" width="1200" height="630" loading="lazy" decoding="async" />}
+        <a class="item" href={`/writing/${p.id}/`}>{p.data.title}</a>
+        <span class="tag">Coming soon</span>
+      </li>
+    ))
+  }
+</ul>

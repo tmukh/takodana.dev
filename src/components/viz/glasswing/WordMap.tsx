@@ -1,5 +1,3 @@
-"use client";
-
 // A map of glasswing's word vectors: 320 frequent words, placed so that words with similar
 // vectors sit close together (t-SNE). Nobody told the model what a name or a colour is.
 

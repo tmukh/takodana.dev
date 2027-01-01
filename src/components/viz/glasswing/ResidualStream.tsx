@@ -1,5 +1,3 @@
-"use client";
-
 // The residual stream at one word: what each layer's attention and MLP add, and what the model
 // would guess if it stopped after that layer (the logit lens).
 

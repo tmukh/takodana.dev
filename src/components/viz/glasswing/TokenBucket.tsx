@@ -1,5 +1,3 @@
-"use client";
-
 // The per-visitor rate limit, simulated with the server's real settings: a bucket of 5 tokens,
 // refilled at 6 per minute; every request takes one.
 

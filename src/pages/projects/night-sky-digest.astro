@@ -1,0 +1,101 @@
+---
+import Base from "@/layouts/Base.astro";
+
+const flow = [
+  { when: "02:00 · CronJob", name: "Ingest", text: "OAI-PMH, 1 request / 3 s, resumable, idempotent upserts" },
+  { when: "02:30 · CronJob", name: "Embed", text: "bge-m3 on my desktop's GPU, only new or changed papers" },
+  { when: "CloudNativePG", name: "Postgres + pgvector", text: "papers, vectors, full-text index, digests; WAL archived" },
+  { when: "06:00 · CronJob", name: "Digest", text: "local LLM per subfield; every cited ID checked" },
+  { when: "Cloudflare Tunnel", name: "Website + API", text: "hybrid search, lexical fallback if the GPU box is off" },
+];
+
+const evalRows = [
+  { q: "English (60)", k: "0.45", m: "0.69", h: "0.74", best: "h" },
+  { q: "German (20)", k: "0.00", m: "0.67", h: "0.67", best: "h" },
+  { q: "Contrarian (8)", k: "0.02", m: "0.49", h: "0.47", best: "m" },
+  { q: "All (80)", k: "0.34", m: "0.69", h: "0.72", best: "h" },
+];
+
+const broke = [
+  ["The first digest looked right and wasn't.", "23 of 79 \"new\" papers were revisions from 2024: arXiv's created date belongs to the latest version. New now means announced that day with a fresh ID."],
+  ["LaTeX ate letters.", "The model copied \\textit into its JSON, where \\t is a tab. Abstracts are stripped of LaTeX before the model sees them."],
+  ["The fix was in Git, the pod kept crashing.", "Langfuse's web pod ran out of JavaScript heap, and the first sync was stuck retrying, so Argo CD never picked up the fix until I ended it."],
+  ["The first nightly backup died at part 19.", "The S3 store hit its memory limit mid-upload. WAL archiving was fine, which is why the restore drill still worked."],
+  ["An alert caught my own process.", "A commit pushed after its PR was merged never reached main; the \"metrics missing\" alert fired. No more pushes to a PR once it's ready."],
+];
+
+const service = [
+  ["Freshness", "Digest ready by 07:00 on 99% of days. Measured from the database, so short-lived jobs need no push gateway."],
+  ["Search", "99% without errors, p95 under 800 ms. 28-day windows; a minimum-traffic guard so two slow requests can't page."],
+  ["Backups", "Restored on purpose, 51,282 rows matched. CloudNativePG base backups plus WAL, recovered into a throwaway cluster."],
+  ["Supply chain", "Signed images, SBOM, CVE gate. Digest-pinned bases, Trivy, Syft, keyless cosign, verified before deploys."],
+];
+---
+
+<Base
+  title="Night Sky Digest"
+  description="Case study: a retrieval system for astrophysics papers, evaluated before trusted and run like a service."
+>
+  <p class="meta"><a href="/projects/">← Projects</a></p>
+  <h1>Night Sky Digest</h1>
+  <p class="lede">
+    New astrophysics papers every morning, summarised with citations that are checked, searchable in four languages. A
+    retrieval system I evaluated before trusting it, and run like a production service on my own cluster.
+  </p>
+  <p class="links">
+    <a href="https://github.com/tmukh/night-sky-digest">Code</a>
+    <a href="https://digest.takodana.dev">Demo, when my cluster is awake</a>
+  </p>
+
+  <div class="prose">
+    <h2>How it works</h2>
+    <p>
+      Three nightly jobs and one API, all on k3s, deployed by Argo CD from a separate GitOps repository. The GPU work runs
+      on my desktop over Tailscale.
+    </p>
+    <ol>
+      {flow.map((f) => <li><strong>{f.name}</strong> ({f.when}): {f.text}.</li>)}
+    </ol>
+
+    <h2>Evaluated before trusted</h2>
+    <p>
+      80 queries, 60 English and 20 German, each with an intent that defines relevance. 1,971 pooled results were graded by
+      two local models from different families; a third broke ties. I audited a random 30: 90% exact agreement, κ 0.81. A CI
+      gate fails any change that drops recall@10 or nDCG@10 by more than two points.
+    </p>
+    <table>
+      <caption>nDCG@10 by search mode (higher is better)</caption>
+      <thead><tr><th scope="col">Queries</th><th scope="col">Keyword</th><th scope="col">Meaning</th><th scope="col">Hybrid</th></tr></thead>
+      <tbody>
+        {
+          evalRows.map((r) => (
+            <tr>
+              <th scope="row">{r.q}</th>
+              <td>{r.k}</td>
+              <td>{r.best === "m" ? <strong>{r.m}</strong> : r.m}</td>
+              <td>{r.best === "h" ? <strong>{r.h}</strong> : r.h}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p>
+      The finding I didn't expect: full-text search scores zero on German and on contrarian questions, and drags hybrid
+      search down there. That's the first experiment for the next milestone.
+    </p>
+
+    <h2>Run like a service</h2>
+    <p>
+      Alerts fire on what a reader would notice, not on every hiccup. Multiwindow burn-rate rules page my phone through
+      Telegram.
+    </p>
+    <ul>
+      {service.map(([name, text]) => <li><strong>{name}:</strong> {text}</li>)}
+    </ul>
+
+    <h2>What broke, and what it taught me</h2>
+    <ul>
+      {broke.map(([head, text]) => <li><strong>{head}</strong> {text}</li>)}
+    </ul>
+  </div>
+</Base>

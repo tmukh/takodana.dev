@@ -1,0 +1,93 @@
+---
+import { contact, experience } from "@/data/site";
+import Base from "@/layouts/Base.astro";
+
+const skills = [
+  ["Security", "Microsoft 365 audit logs, Timeline Explorer"],
+  ["Learning now", "Windows event logs, Active Directory, SOF-ELK, DFIR-IRIS, Elastic"],
+  ["Platform", "Kubernetes (k3s), Argo CD (app of apps), Helm, Kustomize, Sealed Secrets, NetworkPolicies, Docker, ghcr.io"],
+  ["Automation and CI/CD", "Terraform (STACKIT in a team, AWS in a personal lab), Ansible, Bash, GitHub Actions, GitLab CI, Jenkins"],
+  ["Operations", "Linux, Windows Server, Checkmk, incident response and root-cause analysis, backup and recovery, TCP/IP, DNS, TLS"],
+  ["Observability (personal lab)", "Prometheus, Grafana, Alertmanager, Loki, SLOs and burn-rate alerts, CloudNativePG backups with restore drills"],
+  ["AI engineering", "Embeddings and hybrid retrieval (pgvector, reciprocal-rank fusion), retrieval evaluation (nDCG, recall, LLM judges), structured LLM output, Ollama, Langfuse"],
+  ["Backend and frontend", "Java, Spring Boot, microservices, REST, SOAP, OAuth2, SAML, Keycloak, Oracle, SQL, TypeScript, Node.js, Angular, React, Flutter"],
+  ["Systems and performance", "Rust (Rayon, PyO3), C++, stream processing, profiling with hardware performance counters, ablation studies, Apache Spark"],
+  ["Cloud", "AWS (personal lab: EC2, VPC, IAM/STS), STACKIT, Google Cloud (Firebase, serverless)"],
+  ["Spoken", "Arabic (native), German (C1), English (C1), Hebrew (B1)"],
+];
+---
+
+<Base title="About" description="Who I am, what I've worked on, and what I'm learning.">
+  <h1>About</h1>
+  <div class="prose">
+    <p>
+      I work in incident response and digital forensics. Before that I was a software and systems engineer: I kept
+      federal police systems at 99.9% through a data-centre migration, built Java microservices for a federal agency,
+      and wrote C++ and Rust where latency mattered.
+    </p>
+    <p>
+      I'm heading for malware analysis and reverse engineering, with a soft spot for threat hunting. In my own time I run
+      a homelab and write about what I learn.
+    </p>
+    <p>
+      The best way to reach me is <a href={`mailto:${contact.email}`}>email</a> or <a href={contact.linkedin}>LinkedIn</a>.
+    </p>
+  </div>
+
+  <section>
+    <h2>Earlier experience</h2>
+    <ul class="list wide">
+      {
+        experience.map((r) => (
+          <li>
+            <span class="when">{r.when}</span>
+            <div>
+              <h3>{r.title}</h3>
+              <p>{r.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <ul class="list wide">
+      <li>
+        <span class="when">TU Berlin</span>
+        <div>
+          <h3>M.Sc. Computer Science</h3>
+          <p>
+            Data and Software Engineering. Thesis at DIMA, graded 1.7: a Rust reimplementation of Fainder's query phase.
+            All coursework done; degree awarded after a final colloquium, expected winter 2026/27.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="when">RPTU, 2020 – 2023</span>
+        <div>
+          <h3>B.Sc. Computer Science</h3>
+          <p>
+            Information systems, in Kaiserslautern. Thesis: Transforming Bio-Science Research Contexts into Flexible Data
+            Containers for Multi-omics Data Management Applications.
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      {
+        skills.map(([name, text]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</Base>

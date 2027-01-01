@@ -1,5 +1,3 @@
-"use client";
-
 // A diagram written as text in a post (a ```mermaid fence). Mermaid is large, so it's only
 // downloaded by posts that contain a diagram, and from this site, never from a CDN.
 

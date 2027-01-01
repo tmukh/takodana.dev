@@ -1,5 +1,3 @@
-"use client";
-
 // All 48 heads at once: their induction score, previous-token score, or how much the name task
 // suffers when each one alone is switched off.
 

@@ -1,5 +1,3 @@
-"use client";
-
 // The learning-rate schedule glasswing trained with: linear warm-up, then cosine decay.
 
 import { useState } from "react";

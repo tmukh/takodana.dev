@@ -1,5 +1,3 @@
-"use client";
-
 // The whole model as one diagram: hover or tap a box for what it does, in plain words.
 
 import { useState } from "react";

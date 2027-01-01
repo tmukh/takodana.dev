@@ -1,0 +1,35 @@
+---
+import { render } from "astro:content";
+import "katex/dist/katex.min.css"; // LaTeX is rendered at build time; only its styles and fonts ship
+import PostFigures from "@/components/viz/PostFigures";
+import Base from "@/layouts/Base.astro";
+import { allPosts, isoDate, longDate, minutes, type Post } from "@/lib/posts";
+
+export function getStaticPaths() {
+  return allPosts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, summary, date, series, image, comingSoon } = post.data;
+const { Content } = await render(post);
+const hasFigures = /^```(figure|mermaid)/m.test(post.body ?? "");
+---
+
+<Base title={title} description={summary} image={image} article noindex={comingSoon}>
+  <article>
+    <p class="meta">
+      {series}
+      {date && <> · <time datetime={isoDate(date)}>{longDate(date)}</time> · {minutes(post)} min read</>}
+      {comingSoon && " · Coming soon"}
+    </p>
+    <h1>{title}</h1>
+    <p class="lede">{summary}</p>
+    {image && <img class="cover" src={image} alt="" width="1200" height="630" />}
+    {comingSoon && <p class="soon"><strong>Coming soon.</strong> I haven't written this one yet.</p>}
+    <div class="prose"><Content /></div>
+    {hasFigures && <PostFigures client:idle />}
+    <p class="back"><a href="/writing/">← All writing</a></p>
+  </article>
+</Base>

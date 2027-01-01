@@ -1,5 +1,3 @@
-"use client";
-
 // Logit lens on the name task: probability of the right name if the model stopped after each layer.
 
 import { useState } from "react";

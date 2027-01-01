@@ -1,5 +1,3 @@
-"use client";
-
 // Cross-entropy, with a real prediction: the loss is how surprised the model was by the word that
 // actually came next, -ln(probability it gave that word).
 

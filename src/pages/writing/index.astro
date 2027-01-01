@@ -1,0 +1,25 @@
+---
+import PostCards from "@/components/PostCards.astro";
+import PostList from "@/components/PostList.astro";
+import Base from "@/layouts/Base.astro";
+import { published, upcoming } from "@/lib/posts";
+
+const security = published.filter((p) => p.data.group === "Security" || p.data.group === "Incidents");
+const building = published.filter((p) => !security.includes(p));
+---
+
+<Base title="Writing" description="Security, explained as I learn it, and how my projects were built.">
+  <h1>Writing</h1>
+  <p class="lede">Security, explained as I learn it, and how my projects were built.</p>
+
+  <section>
+    <h2>Security</h2>
+    {security.length > 0 && <PostList posts={security} />}
+    {upcoming.length > 0 && <PostCards posts={upcoming} />}
+  </section>
+
+  <section>
+    <h2>Building things</h2>
+    <PostList posts={building} />
+  </section>
+</Base>
