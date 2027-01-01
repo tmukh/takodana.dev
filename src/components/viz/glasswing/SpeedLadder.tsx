@@ -1,5 +1,3 @@
-"use client";
-
 // Where the speed came from: measured tokens per second for each version of the engine, against
 // the limit set by how fast memory can be read.
 

@@ -1,0 +1,24 @@
+---
+import ProjectList from "@/components/ProjectList.astro";
+import { projects } from "@/data/site";
+import Base from "@/layouts/Base.astro";
+
+const areas = [
+  ["security", "Security"],
+  ["engineering", "Engineering"],
+  ["earlier", "Earlier work"],
+] as const;
+---
+
+<Base title="Projects" description="Security practice, and the systems I built.">
+  <h1>Projects</h1>
+  <p class="lede">Security practice, and the systems I built. Live demos run on my own cluster at home, so they may be asleep.</p>
+  {
+    areas.map(([id, name]) => (
+      <section id={id}>
+        <h2>{name}</h2>
+        <ProjectList projects={projects.filter((p) => p.area === id)} />
+      </section>
+    ))
+  }
+</Base>

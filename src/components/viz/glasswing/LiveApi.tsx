@@ -1,5 +1,3 @@
-"use client";
-
 // A real request to the real server, from this page: streamed tokens, time to first token and
 // tokens per second measured in your browser.
 

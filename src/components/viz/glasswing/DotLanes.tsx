@@ -1,5 +1,3 @@
-"use client";
-
 // Why eight running sums are faster than one: independent additions can happen side by side.
 
 import { useEffect, useState } from "react";

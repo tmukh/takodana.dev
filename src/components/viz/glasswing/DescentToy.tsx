@@ -1,5 +1,3 @@
-"use client";
-
 // Gradient descent on a one-dimensional loss: the slope says which way is downhill, the
 // learning rate says how big a step to take.
 

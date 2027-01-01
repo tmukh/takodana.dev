@@ -1,5 +1,3 @@
-"use client";
-
 // Rotary position embeddings: rotate query and key by an angle proportional to their position.
 // The score only depends on how far apart they are.
 

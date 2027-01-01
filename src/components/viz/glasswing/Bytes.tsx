@@ -1,5 +1,3 @@
-"use client";
-
 // Text -> UTF-8 bytes. Every character becomes one to four numbers between 0 and 255.
 
 import { useState } from "react";

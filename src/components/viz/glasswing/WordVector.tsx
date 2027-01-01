@@ -1,5 +1,3 @@
-"use client";
-
 // One word's embedding: 384 numbers as a strip of coloured cells, and the words whose vectors
 // point in the most similar direction (cosine similarity).
 

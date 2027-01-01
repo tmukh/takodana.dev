@@ -1,0 +1,47 @@
+---
+import PostCards from "@/components/PostCards.astro";
+import PostList from "@/components/PostList.astro";
+import ProjectList from "@/components/ProjectList.astro";
+import { contact, projects } from "@/data/site";
+import Base from "@/layouts/Base.astro";
+import { published, upcoming } from "@/lib/posts";
+---
+
+<Base>
+  <section class="intro">
+    <h1>Hi, I'm Tarik.</h1>
+    <p>
+      I work in incident response and digital forensics: finding out what an attacker did, from the traces they left
+      behind. I'm heading for malware analysis and reverse engineering.
+    </p>
+    <p>
+      I also build and run my own infrastructure, so I like to know how a system works before I ask how it was broken
+      into. This is where I write down what I learn.
+    </p>
+    <p class="links">
+      <a href={contact.github}>GitHub</a>
+      <a href={contact.linkedin}>LinkedIn</a>
+      <a href={`mailto:${contact.email}`}>Email</a>
+    </p>
+  </section>
+
+  <section>
+    <div class="head"><h2>Up next on the blog</h2><a href="/writing/">All writing</a></div>
+    <PostCards posts={upcoming.slice(0, 3)} />
+  </section>
+
+  <section>
+    <div class="head"><h2>Security</h2></div>
+    <ProjectList projects={projects.filter((p) => p.area === "security")} />
+  </section>
+
+  <section>
+    <div class="head"><h2>Things I've built</h2><a href="/projects/">All projects</a></div>
+    <ProjectList projects={projects.filter((p) => p.featured)} />
+  </section>
+
+  <section>
+    <div class="head"><h2>Latest posts</h2></div>
+    <PostList posts={published.slice(0, 3)} />
+  </section>
+</Base>

@@ -1,5 +1,3 @@
-"use client";
-
 // How an induction circuit works, in three steps, on a sentence with a repeat.
 
 import { useState } from "react";

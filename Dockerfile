@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 
-# Build: Next.js static export into /app/out. Base images pinned by digest.
+# Build: Astro static site into /app/out. Base images pinned by digest.
 FROM node:24.12-alpine@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8 AS build
 WORKDIR /app
-ENV NEXT_TELEMETRY_DISABLED=1
+ENV ASTRO_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .

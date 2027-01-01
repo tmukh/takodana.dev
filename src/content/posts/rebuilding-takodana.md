@@ -27,3 +27,5 @@ A CDN would keep the site up when my laptop is off. I chose the cluster anyway, 
 > The trade-off is availability for honesty: this site is part of the homelab it describes.
 
 **Update, December 2026:** the site now lives on GitHub Pages, so it stays up when the laptop is asleep. The live demos still run on the cluster.
+
+**Update, January 2027:** this post describes the previous version. I replaced it with a much simpler site built with Astro. The orrery is still in the repository, under the tag `orrery`.

@@ -1,0 +1,69 @@
+---
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@/styles/global.css";
+import { contact } from "@/data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  article?: boolean;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = "Tarik Abu Mukh: incident response and digital forensics, heading for malware analysis and reverse engineering. Portfolio and blog.",
+  image,
+  article = false,
+  noindex = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · takodana.dev` : "Tarik Abu Mukh · takodana.dev";
+const url = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  ["/writing/", "Writing"],
+  ["/projects/", "Projects"],
+  ["/about/", "About"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="takodana.dev" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={title ?? "Tarik Abu Mukh"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site">
+      <a class="name" href="/">Tarik Abu Mukh</a>
+      <nav aria-label="Main">
+        {
+          nav.map(([href, label]) => (
+            <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? "page" : undefined}>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site">
+      <span><a href={contact.github}>GitHub</a> <a href={contact.linkedin}>LinkedIn</a> <a href={`mailto:${contact.email}`}>Email</a> <a href="/rss.xml">RSS</a></span>
+    </footer>
+  </body>
+</html>

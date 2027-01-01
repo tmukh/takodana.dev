@@ -1,31 +1,31 @@
 # takodana.dev
 
-My site: a 3D orrery of my projects on the home page, case studies and build logs. The previous site is kept in `legacy/`.
-Public at https://takodana.dev, published to GitHub Pages by `.github/workflows/pages.yml` on every
-push to main. The live demos it links to run in my homelab
-([homelab-dev](https://github.com/tmukh/homelab-dev)).
+My portfolio and blog, at https://takodana.dev. A plain static site built with [Astro](https://astro.build).
+GitHub Pages publishes it on every push to main (`.github/workflows/pages.yml`).
 
-- Next.js 16 static export (`output: "export"`): plain files, also packaged as an unprivileged nginx image
-- Home page: three.js orrery (`src/components/Orrery.tsx`); everything it shows comes from `src/data/site.ts`
-- Posts and essays: Markdown in `src/content/{posts,essays}`, rendered at build time (shiki highlighting)
-- CI: lint, typecheck, build; image built, scanned (Trivy), SBOM (Syft), signed (cosign), pushed to ghcr.io
+- Pages: `src/pages`. What the site says about me and my projects: `src/data/site.ts`
+- Posts: Markdown in `src/content/posts`
+- One stylesheet, `src/styles/global.css`; light or dark follows the reader's system
+- No JavaScript, except on the glasswing pages and posts with diagrams, which use React components
+- CI: lint, typecheck, build; image for the homelab built, scanned (Trivy), SBOM (Syft), signed (cosign)
+- Earlier versions: the 3D orrery under the git tag `orrery`, the one before it in `legacy/`
 
 ```
 npm ci
-npm run dev        # http://localhost:3000
+npm run dev        # http://localhost:4321
 npm run lint && npm run typecheck && npm run build   # static site in out/
 ```
 
 ## Writing a post
 
-Add `src/content/posts/<slug>.md` (or `essays/`) with front matter:
+Add `src/content/posts/<slug>.md` with front matter:
 
 ```yaml
 ---
 title: "…"
-date: 2026-10-12
-series: "Night Sky · M3"     # shown above the title
-group: "Night Sky Digest"    # filter: Night Sky Digest | glasswing | Homelab | Security | Incidents | Essays
+date: 2027-01-15
+series: "Security"     # shown above the title
+group: "Security"      # Security and Incidents are listed first, the rest under "Building things"
 summary: "One or two sentences."
 ---
 ```

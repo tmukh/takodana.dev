@@ -1,5 +1,3 @@
-"use client";
-
 // The real training run: loss curves on a log scale of steps, and what the model wrote at each
 // checkpoint. Steps 50–1,000 come from a replay of the run's start with the same settings, seed and
 // data order; GPU arithmetic isn't bit-for-bit repeatable, but the replay tracks the real run closely

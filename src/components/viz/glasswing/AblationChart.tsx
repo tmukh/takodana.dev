@@ -1,5 +1,3 @@
-"use client";
-
 // What switching heads off costs: the circuit vs three random heads, on repeated text and stories.
 
 import { useState } from "react";

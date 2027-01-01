@@ -1,5 +1,3 @@
-"use client";
-
 // The parity test, made visible: for every stage of one forward pass, the largest difference
 // between the Rust engine and PyTorch, on the golden fixture model. Toggle in a real bug.
 

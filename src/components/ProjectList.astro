@@ -1,0 +1,26 @@
+---
+import type { Project } from "@/data/site";
+interface Props {
+  projects: Project[];
+}
+---
+
+<ul class="projects">
+  {
+    Astro.props.projects.map((p) => (
+      <li>
+        <h3>{p.page ? <a class="item" href={p.page}>{p.title}</a> : p.title}</h3>
+        <p>{p.text}</p>
+        <p class="meta">
+          {p.tech}
+          {p.links.map((l) => (
+            <>
+              {" · "}
+              <a href={l.href}>{l.label}</a>
+            </>
+          ))}
+        </p>
+      </li>
+    ))
+  }
+</ul>

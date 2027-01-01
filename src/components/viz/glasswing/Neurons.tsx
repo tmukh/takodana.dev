@@ -1,5 +1,3 @@
-"use client";
-
 // Neurons with a job: the story snippets that make a few of glasswing's MLP neurons fire hardest.
 
 import { useState } from "react";

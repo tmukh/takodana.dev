@@ -1,5 +1,3 @@
-"use client";
-
 // Real attention patterns from glasswing: every layer and head, on three sentences.
 
 import { useState } from "react";

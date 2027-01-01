@@ -1,5 +1,3 @@
-"use client";
-
 // How much each merge buys: letters per token on unseen stories, against vocabulary size, with
 // what the vocabulary costs in parameters.
 

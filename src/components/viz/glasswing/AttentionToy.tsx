@@ -1,5 +1,3 @@
-"use client";
-
 // Attention in two dimensions: a query asks a question, each earlier word offers a key, the dot
 // product scores the match, softmax turns scores into shares that add up to 100%.
 

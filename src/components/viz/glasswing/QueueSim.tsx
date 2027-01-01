@@ -1,5 +1,3 @@
-"use client";
-
 // What happens when many people ask at once: two generation slots sharing one CPU, a short wait
 // for a free slot, and "busy" after 5 seconds. A simplified simulation with the server's limits.
 

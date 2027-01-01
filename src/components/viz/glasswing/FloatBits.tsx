@@ -1,5 +1,3 @@
-"use client";
-
 // How a number is stored in 32 or 16 bits: sign, exponent, mantissa, and what rounding costs.
 
 import { useState } from "react";

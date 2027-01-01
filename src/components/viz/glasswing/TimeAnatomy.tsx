@@ -1,5 +1,3 @@
-"use client";
-
 // Where the waiting goes: time to first token vs the rest of the answer, for real requests from
 // the server's own logs (and one run on my laptop).
 

@@ -1,5 +1,3 @@
-"use client";
-
 // Why a KV cache: without it, every new word recomputes the whole story so far.
 
 import { useState } from "react";
